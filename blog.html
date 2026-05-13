@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- site metas -->
+      <title>Games - Urban Game Hub</title>
+      <meta name="keywords" content="urban games, video games, gaming store, console games, PC games, esports">
+      <meta name="description" content="Urban Game Hub - Play our free Urban Target Shooter game! Latest video games & gaming gear.">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="css/style.css">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="css/responsive.css">
+      <!-- fevicon -->
+      <link rel="icon" href="images/fevicon.png" type="image/gif" />
+      <!-- font css -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+      <!-- Game Canvas Styles -->
+      <style>
+         .game-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+         }
+         #gameCanvas {
+            border: 3px solid #00d4ff;
+            border-radius: 10px;
+            background: #000;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto;
+         }
+         .game-ui {
+            color: #fff;
+            text-align: center;
+            margin: 15px 0;
+         }
+         .game-score {
+            font-size: 24px;
+            font-weight: 800;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+         }
+         .game-controls {
+            margin: 10px 0;
+         }
+         .btn-game {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+         }
+         .btn-game:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+         }
+         .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: #ff4444;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+         }
+         .high-score {
+            color: #ffd700;
+            font-size: 18px;
+         }
+      </style>
+   </head>
+   <body>
+      <!-- Header (same as before) -->
+      <div class="header_section header_bg">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="coffees.html">Coffees</a>
+                     </li>
+                     <li class="nav-item active"><a class="nav-link" href="games.html">Games</a></li>
+                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                  </ul>
+                  <form class="form-inline my-2 my-lg-0">
+                     <div class="login_bt">
+                        <ul>
+                           <li><a href="#"><i class="fa fa-user"></i>Login</a></li>
+                           <li><a href="#"><i class="fa fa-search"></i></a></li>
+                        </ul>
+                     </div>
+                  </form>
+               </div>
+            </nav>
+         </div>
+      </div>
+
+      <!-- PLAYABLE GAME SECTION -->
+      <div class="blog_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12">
+                  <h1 class="about_taital">Play Urban Target Shooter!</h1>
+                  <p class="game-ui" style="font-size: 18px; color: #ccc;">
+                     Click moving targets! Don't miss 3 times. Beat your high score!
+                  </p>
+               </div>
+            </div>
+            
+            <!-- GAME CONTAINER -->
+            <div class="game-container">
+               <div class="game-ui">
+                  <div class="game-score" id="score">Score: <span id="scoreValue">0</span></div>
+                  <div class="game-score" id="lives">Lives: <span id="livesValue">3</span></div>
+                  <div class="high-score" id="highScore">High Score: <span id="highScoreValue">0</span></div>
+               </div>
+               
+               <canvas id="gameCanvas" width="800" height="400"></canvas>
+               
+               <div class="game-controls">
+                  <button class="btn-game" onclick="startGame()">🔄 New Game</button>
+                  <button class="btn-game" onclick="pauseGame()">⏸️ Pause</button>
+               </div>
+               
+               <div class="game-over" id="gameOver">
+                  <h2>💥 Game Over!</h2>
+                  <div class="game-score" style="font-size: 28px;">Final Score: <span id="finalScore">0</span></div>
+                  <button class="btn-game" onclick="startGame()" style="margin-top: 15px; font-size: 18px;">Play Again</button>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- Featured Games (same as before but shortened) -->
+      <div class="blog_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12">
+               </div>
+            </div>
+            <!-- Add 2-3 featured games here - same structure as before -->
+         </div>
+      </div>
+
+      <!-- Footer (same as before) -->
+      <div class="footer_section layout_padding margin_top90">
+         <div class="container">
+            <!-- Footer content -->
+         </div>
+      </div>
+
+      <!-- GAME JAVASCRIPT -->
+      <script>
+         const canvas = document.getElementById('gameCanvas');
+         const ctx = canvas.getContext('2d');
+         const scoreEl = document.getElementById('scoreValue');
+         const livesEl = document.getElementById('livesValue');
+         const highScoreEl = document.getElementById('highScoreValue');
+         const finalScoreEl = document.getElementById('finalScore');
+         const gameOverEl = document.getElementById('gameOver');
+
+         let gameState = {
+            score: 0,
+            lives: 3,
+            highScore: localStorage.getItem('urbanGameHighScore') || 0,
+            gameRunning: false,
+            paused: false,
+            targets: [],
+            particles: [],
+            lastTargetTime: 0,
+            missCount: 0
+         };
+
+         // Initialize high score
+         highScoreEl.textContent = gameState.highScore;
+
+         // Target object
+         class Target {
+            constructor() {
+               this.x = Math.random() * (canvas.width - 60);
+               this.y = Math.random() * (canvas.height - 60);
+               this.radius = 25 + Math.random() * 15;
+               this.vx = (Math.random() - 0.5) * 4;
+               this.vy = (Math.random() - 0.5) * 4;
+               this.color = `hsl(${Math.random()*360}, 70%, 60%)`;
+               this.life = 100;
+            }
+            
+            update() {
+               this.x += this.vx;
+               this.y += this.vy;
+               
+               // Bounce off walls
+               if (this.x <= this.radius || this.x >= canvas.width - this.radius) {
+                  this.vx *= -1;
+               }
+               if (this.y <= this.radius || this.y >= canvas.height - this.radius) {
+                  this.vy *= -1;
+               }
+               
+               this.life--;
+            }
+            
+            draw() {
+               ctx.save();
+               ctx.globalAlpha = this.life / 100;
+               ctx.beginPath();
+               ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+               ctx.fillStyle = this.color;
+               ctx.fill();
+               ctx.strokeStyle = '#fff';
+               ctx.lineWidth = 3;
+               ctx.stroke();
+               ctx.beginPath();
+               ctx.arc(this.x, this.y, 8, 0, Math.PI * 2);
+               ctx.fillStyle = '#fff';
+               ctx.fill();
+               ctx.restore();
+            }
+         }
+
+         // Particle effect
+         class Particle {
+            constructor(x, y) {
+               this.x = x;
+               this.y = y;
+               this.vx = (Math.random() - 0.5) * 10;
+               this.vy = (Math.random() - 0.5) * 10;
+               this.life = 30;
+               this.color = '#00ff88';
+            }
+            
+            update() {
+               this.x += this.vx;
+               this.y += this.vy;
+               this.vy += 0.2; // gravity
+               this.life--;
+            }
+            
+            draw() {
+               ctx.save();
+               ctx.globalAlpha = this.life / 30;
+               ctx.beginPath();
+               ctx.arc(this.x, this.y, 4, 0, Math.PI * 2);
+               ctx.fillStyle = this.color;
+               ctx.fill();
+               ctx.restore();
+            }
+         }
+
+         function createTarget() {
+            if (Date.now() - gameState.lastTargetTime > 800 - Math.min(gameState.score * 2, 400)) {
+               gameState.targets.push(new Target());
+               gameState.lastTargetTime = Date.now();
+            }
+         }
+
+         function gameLoop() {
+            if (!gameState.gameRunning || gameState.paused) return;
+            
+            // Clear canvas
+            ctx.fillStyle = 'rgba(0, 0, 20, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw targets
+            for (let i = gameState.targets.length - 1; i >= 0; i--) {
+               const target = gameState.targets[i];
+               target.update();
+               target.draw();
+               
+               if (target.life <= 0) {
+                  gameState.targets.splice(i, 1);
+               }
+            }
+            
+            // Update and draw particles
+            for (let i = gameState.particles.length - 1; i >= 0; i--) {
+               const particle = gameState.particles[i];
+               particle.update();
+               particle.draw();
+               
+               if (particle.life <= 0) {
+                  gameState.particles.splice(i, 1);
+               }
+            }
+            
+            // Clean up old targets
+            gameState.targets = gameState.targets.filter(t => t.life > 0);
+            
+            // Create new targets
+            createTarget();
+            
+            // Update UI
+            scoreEl.textContent = gameState.score;
+            livesEl.textContent = gameState.lives;
+            
+            requestAnimationFrame(gameLoop);
+         }
+
+         canvas.addEventListener('click', (e) => {
+            if (!gameState.gameRunning || gameState.paused) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Check hits
+            for (let i = gameState.targets.length - 1; i >= 0; i--) {
+               const target = gameState.targets[i];
+               const dist = Math.hypot(x - target.x, y - target.y);
+               
+               if (dist < target.radius) {
+                  // Hit!
+                  gameState.targets.splice(i, 1);
+                  gameState.score += 10;
+                  
+                  // Create particles
+                  for (let j = 0; j < 15; j++) {
+                     gameState.particles.push(new Particle(target.x, target.y));
+                  }
+                  
+                  // Score combo effect
+                  scoreEl.style.transform = 'scale(1.3)';
+                  setTimeout(() => scoreEl.style.transform = 'scale(1)', 200);
+                  return;
+               }
+            }
+            
+            // Miss
+            gameState.missCount++;
+            if (gameState.missCount >= 3) {
+               gameState.lives--;
+               gameState.missCount = 0;
+               
+               if (gameState.lives <= 0) {
+                  endGame();
+               }
+            }
+         });
+
+         function startGame() {
+            gameState = {
+               score: 0,
+               lives: 3,
+               gameRunning: true,
+               paused: false,
+               targets: [],
+               particles: [],
+               lastTargetTime: 0,
+               missCount: 0
+            };
+            gameOverEl.style.display = 'none';
+            gameLoop();
+         }
+
+         function pauseGame() {
+            gameState.paused = !gameState.paused;
+         }
+
+         function endGame() {
+            gameState.gameRunning = false;
+            finalScoreEl.textContent = gameState.score;
+            
+            if (gameState.score > gameState.highScore) {
+               gameState.highScore = gameState.score;
+               highScoreEl.textContent = gameState.highScore;
+               localStorage.setItem('urbanGameHighScore', gameState.highScore);
+            }
+            
+            gameOverEl.style.display = 'block';
+         }
+
+         // Start game on load
+         window.addEventListener('load', () => {
+            startGame();
+         });
+      </script>
+
+      <!-- Rest of footer and scripts -->
+      <script src="js/jquery.min.js"></script>
+      <script src="js/popper.min.js"></script>
+      <script src="js/bootstrap.bundle.min.js"></script>
+   </body>
+</html>
